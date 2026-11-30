@@ -1,0 +1,28 @@
+name: Gerar APK do Turzinn Launcher
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos do projeto
+        uses: actions/checkout@v4
+
+      - name: Compilar APK com Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          buildozer_version: stable
+          command: buildozer android debug
+
+      - name: Guardar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurzinnLauncher-APK
+          path: ${{ steps.buildozer.outputs.filename }}
+          
