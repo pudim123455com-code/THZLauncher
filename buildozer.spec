@@ -13,13 +13,13 @@ package.domain = org.turzinn
 source.dir = .
 
 # (list) Source files to include (let empty to include all the files)
-source.include_exts = py,png,jpg,kv,atlas,json,zip
+source.include_exts = py,png,jpg,kv,atlas,json
 
 # (str) Application versioning (method 1)
-version = 1.0
+version = 0.1.0
 
 # (list) Application requirements
-# comma separated e.g. requirements = sqlite3,kivy
+# (comma separated e.g. requirements = sqlite3,kivy)
 requirements = python3,kivy==2.3.0,pyjnius
 
 # (str) Presplash of the application
@@ -28,44 +28,63 @@ requirements = python3,kivy==2.3.0,pyjnius
 # (str) Icon of the application
 #icon.filename = %(source.dir)s/data/icon.png
 
-# (str) Supported orientation (one of landscape, sensorLandscape, portrait or all)
+# (list) Supported orientations
+# (list of one or more of: landscape, portrait, portrait-reverse, landscape-reverse)
 orientation = portrait
 
-# (bool) Indicate if the application should be fullscreen or not
-fullscreen = 0
-
-#
-# Android specific
-#
-
 # (list) Permissions
-android.permissions = INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
+android.permissions = INTERNET
 
 # (int) Target Android API, should be as high as possible.
-android.api = 33
+android.api = 34
 
-# (int) Minimum API your APK / AAB will support.
-android.minapi = 21
+# (int) Minimum API your APK will support.
+android.minapi = 24
+
+# (int) Android SDK version to use
+android.sdk = 34
 
 # (str) Android NDK version to use
 android.ndk = 25b
 
-# (int) Android SDK version to use
-android.sdk = 33
+# (bool) Indicate if the application should be fullscreen or not
+fullscreen = 0
 
-# (list) The Android archs to deploy for,1st arch is chosen as primary
+# (list) List of Java .jar files to add to the libs so that they can be included in the application.
+#android.add_jars = foo.jar,bar.jar,path/to/queue/*.jar
+
+# (list) List of Java files to add to the android project (can be str or list of str)
+#android.add_src =
+
+# (bool) If True, then skip trying to update the Android SDK
+# This can be useful to avoid excess Internet downloads or save time
+# when an update is due and you just want to test/build your package
+android.skip_update = False
+
+# (bool) If True, then automatically accept SDK license
+# agreements. This is intended for automation like CI/CD.
+android.accept_sdk_license = True
+
+# (str) The Android arch to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
 android.archs = arm64-v8a
 
-# (bool) allows backup extension during adb backup
+# (bool) enables Android backup feature
 android.allow_backup = True
 
-# (bool) Agree to the Android SDK license
-android.accept_sdk_license = True
+# (str) python-for-android branch to use, defaults to master
+#p4a.branch = master
+
 
 [buildozer]
 
 # (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
 log_level = 2
 
-# (int) Display warning if run as root (0 = no, 1 = yes)
+# (int) Display warning if buildozer is run as root (0 = no, 1 = yes)
 warn_on_root = 1
+
+# (str) Path to build artifact storage, absolute or relative to spec file
+#build_dir = ./.buildozer
+
+# (str) Path to build output (i.e. .apk, .aab) storage
+#bin_dir = ./bin
